@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lead-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: lead-api
+  template:
+    metadata:
+      labels:
+        app: lead-api
+    spec:
+      containers:
+      - name: lead-api
+        image: lead-api:v1
+        imagePullPolicy: Never  # Use local image, don't pull from registry
+        ports:
+        - containerPort: 8000
+        env:
+        - name: ENVIRONMENT
+          value: development
+        - name: REDIS_URL
+          value: redis://redis:6379
+        - name: DATABASE_URL
+          value: postgresql://dealership_user:dev_password_123@postgres:5432/dealership

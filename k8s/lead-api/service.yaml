@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: lead-api
+spec:
+  selector:
+    app: lead-api
+  ports:
+  - port: 8000
+    targetPort: 8000
+  type: LoadBalancer  # This exposes it outside the cluster (for testing)
