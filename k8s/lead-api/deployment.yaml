@@ -14,8 +14,8 @@ spec:
     spec:
       containers:
       - name: lead-api
-        image: lead-api:v1
-        imagePullPolicy: Never  # Use local image, don't pull from registry
+        image: fluffydabs/lead-api:latest
+        imagePullPolicy: Always
         ports:
         - containerPort: 8000
         env:
